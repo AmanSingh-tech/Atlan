@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { Share2, Download, Calendar, Image, X, Copy, Twitter, Facebook, Instagram, Mail, MessageCircle } from 'lucide-react';
+import { Share2, Download, Calendar, Image, X, Copy, Twitter, Facebook, Mail, MessageCircle } from 'lucide-react';
 import { ScheduleItem } from '../types';
 import { generateWeekendPoster } from '../utils/posterGenerator';
 import { exportToCalendar } from '../utils/calendarExporter';

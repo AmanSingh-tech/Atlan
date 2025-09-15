@@ -1,13 +1,5 @@
 import { ScheduleItem } from '../types';
 
-interface PosterConfig {
-  width: number;
-  height: number;
-  background: string;
-  textColor: string;
-  accentColor: string;
-}
-
 const POSTER_CONFIGS = {
   lazy: {
     width: 1080,

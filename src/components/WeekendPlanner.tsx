@@ -139,7 +139,7 @@ export const WeekendPlanner: React.FC<WeekendPlannerProps> = ({ user, onLogout }
     setDraggedItem(activeData);
   };
 
-  const handleDragOver = (event: any) => {
+  const handleDragOver = () => {
     // Handle drag over logic if needed
     // This can be used for visual feedback during drag
   };

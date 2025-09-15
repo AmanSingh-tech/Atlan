@@ -184,7 +184,6 @@ export const EnhancedActivityBrowser: React.FC<EnhancedActivityBrowserProps> = (
   const [selectedCost, setSelectedCost] = useState('all');
   const [showOutdoorOnly, setShowOutdoorOnly] = useState(false);
   const [showRecommended, setShowRecommended] = useState(false);
-  const [currentDay, setCurrentDay] = useState<'saturday' | 'sunday'>(selectedDay);
 
   const categories: (ActivityCategory | 'all')[] = [
     'all', 'food', 'outdoor', 'entertainment', 'wellness', 
@@ -270,7 +269,6 @@ export const EnhancedActivityBrowser: React.FC<EnhancedActivityBrowserProps> = (
           <div className="flex bg-dark-800 rounded-lg p-1 border border-dark-600">
             <button
               onClick={() => {
-                setCurrentDay('saturday');
                 if (onDayChange) onDayChange('saturday');
               }}
               className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
@@ -283,7 +281,6 @@ export const EnhancedActivityBrowser: React.FC<EnhancedActivityBrowserProps> = (
             </button>
             <button
               onClick={() => {
-                setCurrentDay('sunday');
                 if (onDayChange) onDayChange('sunday');
               }}
               className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${

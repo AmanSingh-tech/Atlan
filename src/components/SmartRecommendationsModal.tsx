@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  MapPin, Sparkles, Cloud, Calendar, RefreshCw, X, Filter,
-  Thermometer, Droplets, Wind, Star, Clock, DollarSign
+  MapPin, Sparkles, Cloud, RefreshCw, X, Filter,
+  Thermometer, Droplets, Star, Clock, DollarSign
 } from 'lucide-react';
 import { Activity, ActivityCategory } from '../types';
 import { 
@@ -34,7 +34,7 @@ export const SmartRecommendationsModal: React.FC<SmartRecommendationsModalProps>
   const [userLocation, setUserLocation] = useState<LocationCoords | null>(null);
   const [activeTab, setActiveTab] = useState<'mixed' | 'places' | 'events' | 'weather'>('mixed');
   const [showFilters, setShowFilters] = useState(false);
-  const [filters, setFilters] = useState<SmartRecommendationOptions['preferences']>({
+  const [filters] = useState<SmartRecommendationOptions['preferences']>({
     budget: userPreferences?.budget || 'medium',
     radius: 10,
     includeEvents: true,
@@ -325,7 +325,7 @@ export const SmartRecommendationsModal: React.FC<SmartRecommendationsModalProps>
               {/* Activities Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 <AnimatePresence>
-                  {getTabData().map(activity => renderActivityCard(activity))}
+                  {getTabData().map((activity: Activity) => renderActivityCard(activity))}
                 </AnimatePresence>
               </div>
 

@@ -38,7 +38,7 @@ export const EnhancedScheduleView: React.FC<EnhancedScheduleViewProps> = ({
   disableInternalDnd = false
 }) => {
   // Always call hooks first, before any early returns
-  const [draggedItem, setDraggedItem] = useState<ScheduleItem | null>(null);
+  const [, setDraggedItem] = useState<ScheduleItem | null>(null);
   const [activeDay, setActiveDay] = useState<'saturday' | 'sunday'>('saturday');
 
   const sensors = useSensors(
@@ -48,7 +48,7 @@ export const EnhancedScheduleView: React.FC<EnhancedScheduleViewProps> = ({
       },
     }),
     useSensor(KeyboardSensor, {
-      coordinateGetter: (event, { context: { active, droppableRects, droppableContainers, collisionRect } }) => {
+      coordinateGetter: () => {
         // Custom keyboard handling if needed
         return { x: 0, y: 0 };
       },
