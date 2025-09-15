@@ -198,22 +198,19 @@ export const EnhancedThemeSelector: React.FC<EnhancedThemeSelectorProps> = ({
       container: 'grid-cols-2 gap-3',
       card: 'p-3 w-full max-w-[180px] min-h-[160px]',
       text: 'text-xs',
-      description: 'text-xs',
-      icon: 'w-3.5 h-3.5'
+      description: 'text-xs'
     },
     md: {
-      container: 'grid-cols-2 xl:grid-cols-3 gap-3',
-      card: 'p-3 w-full min-h-[150px]',
-      text: 'text-sm',
-      description: 'text-xs',
-      icon: 'w-4 h-4'
+      container: 'grid-cols-2 gap-6',
+      card: 'p-5 w-full min-h-[200px]',
+      text: 'text-base',
+      description: 'text-sm'
     },
     lg: {
-      container: 'grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4',
-      card: 'p-4 w-full min-h-[180px]',
-      text: 'text-base',
-      description: 'text-sm',
-      icon: 'w-5 h-5'
+      container: 'grid-cols-2 gap-6',
+      card: 'p-6 w-full min-h-[220px]',
+      text: 'text-lg',
+      description: 'text-base'
     }
   };
 
@@ -224,7 +221,6 @@ export const EnhancedThemeSelector: React.FC<EnhancedThemeSelectorProps> = ({
       <AnimatePresence>
         {visualThemes.map((theme) => {
           const isSelected = currentTheme === theme.id;
-          const IconComponent = theme.icon;
 
           return (
             <motion.button
@@ -253,25 +249,15 @@ export const EnhancedThemeSelector: React.FC<EnhancedThemeSelectorProps> = ({
               {/* Content */}
               <div className="relative z-10 h-full flex flex-col">
                 {/* Header */}
-                <div className="flex items-center gap-2 mb-2">
-                  <div className={`
-                    p-1.5 rounded-lg transition-all duration-300 flex-shrink-0
-                    ${isSelected ? 'bg-gray-600' : theme.colors.background}
-                  `}>
-                    <IconComponent className={`
-                      ${classes.icon} transition-colors duration-300
-                      ${isSelected ? 'text-gray-300' : `${theme.colors.primary} group-hover:scale-110`}
-                    `} />
-                  </div>
-                  <div className="flex-1 min-w-0 overflow-hidden">
+                <div className="flex flex-col gap-2 mb-2">
+                  <div className="flex-1 min-w-0">
                     <h3 className={`
-                      font-semibold transition-colors duration-300 ${classes.text} leading-tight truncate
+                      font-semibold transition-colors duration-300 text-sm leading-tight break-words
                       ${isSelected ? 'text-gray-300' : `text-white group-hover:${theme.colors.primary}`}
                     `}>
                       {theme.name}
                     </h3>
                   </div>
-                  <div className="text-lg flex-shrink-0">{theme.emoji}</div>
                 </div>
 
                 {/* Description */}

@@ -237,13 +237,13 @@ export const WeekendPlanner: React.FC<WeekendPlannerProps> = ({ user, onLogout }
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Sidebar */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-4">
             <div className="space-y-6">
               {/* Theme Selector */}
               <motion.div 
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="professional-card p-6"
+                className="professional-card p-8"
               >
                 <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
                   <Palette className="w-5 h-5 mr-2 text-accent-400" />
@@ -252,7 +252,7 @@ export const WeekendPlanner: React.FC<WeekendPlannerProps> = ({ user, onLogout }
                 <EnhancedThemeSelector
                   currentTheme={planner.currentPlan?.theme || 'lazy'} 
                   onThemeChange={handleThemeChange}
-                  size="sm"
+                  size="md"
                 />
               </motion.div>
 
@@ -360,7 +360,7 @@ export const WeekendPlanner: React.FC<WeekendPlannerProps> = ({ user, onLogout }
           </div>
 
           {/* Main Content */}
-          <div className="lg:col-span-9">
+          <div className="lg:col-span-8">
             <div className="space-y-6">
               {/* Action Bar */}
               <motion.div 
