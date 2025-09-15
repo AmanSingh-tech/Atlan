@@ -1,0 +1,19 @@
+{
+  "name": "Weekendly - Weekend Planner",
+  "short_name": "Weekendly",
+  "description": "A delightful weekend planning application",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#667eea",
+  "theme_color": "#667eea",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/vite.svg",
+      "sizes": "32x32",
+      "type": "image/svg+xml"
+    }
+  ],
+  "categories": ["lifestyle", "productivity", "entertainment"],
+  "lang": "en-US"
+}
